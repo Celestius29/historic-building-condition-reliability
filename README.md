@@ -1,4 +1,4 @@
-# historic-building-condition-reliability
+# Historic Building Condition Reliability
 
 ### Can we trust what a computer says about cracks and old buildings?
 
