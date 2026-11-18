@@ -1,0 +1,8 @@
+source,draws,spearman_median,spearman_p05,top_overlap_median,top_overlap_p05
+tie-breaking only,300,1.0,1.0,0.951,0.939
+(a) weights,1000,0.871,0.451,0.596,0.215
+(b) component rules,36,0.757,0.203,0.359,0.044
+(c) register errors 5%,300,0.918,0.905,0.795,0.736
+(c) register errors 10%,300,0.844,0.826,0.663,0.604
+(c) register errors 20%,300,0.719,0.698,0.505,0.45
+(d) all together,3000,0.526,0.064,0.249,0.033

@@ -1,0 +1,5 @@
+component,loo_spearman,loo_top_overlap,alone_spearman,alone_top_overlap,distinct_values,share_most_common,std
+age,0.691,0.295,0.71,0.38,13,0.346,0.174
+wall,0.826,0.629,0.573,0.086,3,0.777,0.173
+clad,0.967,0.806,0.544,0.129,5,0.765,0.096
+storeys,0.821,0.423,0.093,0.175,7,0.496,0.205

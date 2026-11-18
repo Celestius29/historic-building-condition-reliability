@@ -1,0 +1,141 @@
+{
+ "max_p_top": 0.831,
+ "n_p_ge_090": 0,
+ "n_records": 1669,
+ "n_standing": 1575,
+ "top_group": 158,
+ "distinct_profiles": 181,
+ "missing": {
+  "construction period": 49,
+  "wall construction": 45,
+  "cladding": 39,
+  "storeys": 42
+ },
+ "wall": {
+  "timber": 1223,
+  "masonry": 304,
+  "unknown": 45,
+  "other": 3
+ },
+ "stability": [
+  {
+   "source": "tie-breaking only",
+   "draws": 300,
+   "spearman_median": 1.0,
+   "spearman_p05": 1.0,
+   "top_overlap_median": 0.951,
+   "top_overlap_p05": 0.939
+  },
+  {
+   "source": "(a) weights",
+   "draws": 1000,
+   "spearman_median": 0.871,
+   "spearman_p05": 0.451,
+   "top_overlap_median": 0.596,
+   "top_overlap_p05": 0.215
+  },
+  {
+   "source": "(b) component rules",
+   "draws": 36,
+   "spearman_median": 0.757,
+   "spearman_p05": 0.203,
+   "top_overlap_median": 0.359,
+   "top_overlap_p05": 0.044
+  },
+  {
+   "source": "(c) register errors 5%",
+   "draws": 300,
+   "spearman_median": 0.918,
+   "spearman_p05": 0.905,
+   "top_overlap_median": 0.795,
+   "top_overlap_p05": 0.736
+  },
+  {
+   "source": "(c) register errors 10%",
+   "draws": 300,
+   "spearman_median": 0.844,
+   "spearman_p05": 0.826,
+   "top_overlap_median": 0.663,
+   "top_overlap_p05": 0.604
+  },
+  {
+   "source": "(c) register errors 20%",
+   "draws": 300,
+   "spearman_median": 0.719,
+   "spearman_p05": 0.698,
+   "top_overlap_median": 0.505,
+   "top_overlap_p05": 0.45
+  },
+  {
+   "source": "(d) all together",
+   "draws": 3000,
+   "spearman_median": 0.526,
+   "spearman_p05": 0.064,
+   "top_overlap_median": 0.249,
+   "top_overlap_p05": 0.033
+  }
+ ],
+ "drivers": [
+  {
+   "component": "age",
+   "loo_spearman": 0.691,
+   "loo_top_overlap": 0.295,
+   "alone_spearman": 0.71,
+   "alone_top_overlap": 0.38,
+   "distinct_values": 13,
+   "share_most_common": 0.346,
+   "std": 0.174
+  },
+  {
+   "component": "wall",
+   "loo_spearman": 0.826,
+   "loo_top_overlap": 0.629,
+   "alone_spearman": 0.573,
+   "alone_top_overlap": 0.086,
+   "distinct_values": 3,
+   "share_most_common": 0.777,
+   "std": 0.173
+  },
+  {
+   "component": "clad",
+   "loo_spearman": 0.967,
+   "loo_top_overlap": 0.806,
+   "alone_spearman": 0.544,
+   "alone_top_overlap": 0.129,
+   "distinct_values": 5,
+   "share_most_common": 0.765,
+   "std": 0.096
+  },
+  {
+   "component": "storeys",
+   "loo_spearman": 0.821,
+   "loo_top_overlap": 0.423,
+   "alone_spearman": 0.093,
+   "alone_top_overlap": 0.175,
+   "distinct_values": 7,
+   "share_most_common": 0.496,
+   "std": 0.205
+  }
+ ],
+ "classes": {
+  "other": 1143,
+  "fragile": 390,
+  "consistent": 42
+ },
+ "baseline_top_below_half": 122,
+ "moran_p_top": {
+  "I": 0.434,
+  "p": 0.001
+ },
+ "moran_score": {
+  "I": 0.491,
+  "p": 0.001
+ },
+ "lisa": {
+  "not significant": 944,
+  "low-low": 486,
+  "high-high": 145
+ },
+ "crs": "EPSG:25832",
+ "downloaded": "2026-11-16"
+}
