@@ -1,0 +1,16 @@
+numpy
+scipy
+pandas
+scikit-image
+matplotlib
+pillow
+torch
+segmentation-models-pytorch
+timm
+safetensors
+huggingface_hub
+skan
+geopandas
+esda
+libpysal
+pytest

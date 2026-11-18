@@ -1,0 +1,34 @@
+# Datasets (keep only the README)
+datasets/*
+!datasets/README.md
+!datasets/download_deepcrack.sh
+
+# Model weights
+*.pt
+*.pth
+*.ckpt
+
+# Point clouds and archives
+*.ply
+*.pcd
+*.las
+*.laz
+*.e57
+*.zip
+
+# Python and environments
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.env
+
+# OS
+.DS_Store
+
+# Local run outputs and dataset caches from the notebooks
+p1_out*/
+p2_out*/
+p3_out*/
+p3_local*/
+dacl*/
+legacy_runs/
