@@ -1,0 +1,13 @@
+loss,index,min_len,n_seeds,gt_median,spearman,med_rel_err
+bce_dice,n_branches,0,3,21.0000,0.6251,-0.1968
+bce_dice,n_branches,10,3,13.0000,0.6514,-0.0598
+bce_dice,n_branches,20,3,10.0000,0.6386,0.0597
+bce_dice,n_junctions,0,3,8.0000,0.6280,-0.1738
+bce_dice,n_junctions,10,3,4.0000,0.6501,0.0192
+bce_dice,n_junctions,20,3,2.0000,0.6352,0.0611
+bce_dice_cldice,n_branches,0,3,21.0000,0.6266,-0.3866
+bce_dice_cldice,n_branches,10,3,13.0000,0.6557,-0.2371
+bce_dice_cldice,n_branches,20,3,10.0000,0.6437,-0.1550
+bce_dice_cldice,n_junctions,0,3,8.0000,0.6270,-0.3743
+bce_dice_cldice,n_junctions,10,3,4.0000,0.6614,0.0000
+bce_dice_cldice,n_junctions,20,3,2.0000,0.6483,0.0000

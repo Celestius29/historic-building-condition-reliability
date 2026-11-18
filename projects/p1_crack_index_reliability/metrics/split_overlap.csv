@@ -1,0 +1,5 @@
+pair,shared source ids,images affected in first,images affected in second,size first,size second
+random train / random val,27,131,45,240,60
+official train / official test,3,12,19,300,237
+grouped train / grouped val,0,0,0,228,59
+grouped train+val / official test,0,0,0,287,237

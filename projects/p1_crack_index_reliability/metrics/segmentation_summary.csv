@@ -1,0 +1,7 @@
+,,,val_iou,val_iou,test_iou,test_iou,test_dice,test_dice
+,,,mean,std,mean,std,mean,std
+arch,enc,loss,,,,,,
+Unet,mit_b2,bce_dice_cldice,0.697,0.018,0.721,0.007,0.828,0.006
+Unet,resnet34,bce_dice,0.724,0.001,0.704,0.01,0.807,0.012
+Unet,resnet34,bce_dice_cldice,0.728,0.009,0.703,0.001,0.806,0.002
+Unet,resnet50,bce_dice_cldice,0.73,0.004,0.703,0.005,0.808,0.005

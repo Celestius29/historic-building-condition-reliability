@@ -1,0 +1,15 @@
+enc,loss,index,n_seeds,n,spearman,med_rel_err
+resnet34,bce_dice,length_px,3,235.0000,0.8136,-0.0325
+resnet34,bce_dice,density,3,235.0000,0.8136,-0.0325
+resnet34,bce_dice,mean_width_px,3,235.0000,0.7921,-0.0088
+resnet34,bce_dice,area_ratio,3,235.0000,0.7818,-0.0702
+resnet34,bce_dice,n_branches,3,235.0000,0.6251,-0.1968
+resnet34,bce_dice,n_junctions,3,235.0000,0.6280,-0.1738
+resnet34,bce_dice,tortuosity,3,235.0000,0.4816,0.0059
+resnet34,bce_dice_cldice,length_px,3,234.0000,0.8243,-0.0428
+resnet34,bce_dice_cldice,density,3,234.0000,0.8243,-0.0428
+resnet34,bce_dice_cldice,mean_width_px,3,234.0000,0.7855,0.0123
+resnet34,bce_dice_cldice,area_ratio,3,234.0000,0.7823,-0.0639
+resnet34,bce_dice_cldice,n_branches,3,234.0000,0.6266,-0.3866
+resnet34,bce_dice_cldice,n_junctions,3,234.0000,0.6270,-0.3743
+resnet34,bce_dice_cldice,tortuosity,3,234.0000,0.4962,0.0058

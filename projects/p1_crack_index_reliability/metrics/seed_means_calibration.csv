@@ -1,0 +1,7 @@
+loss,index,n_seeds,factor,bias_raw,bias_cal,spread_raw,spread_cal
+bce_dice,area_ratio,3,0.9758,-0.0702,-0.0929,1.2435,1.2114
+bce_dice,density,3,1.0307,-0.0325,-0.0028,0.9325,0.9614
+bce_dice,mean_width_px,3,0.9064,-0.0088,-0.1020,0.9500,0.8589
+bce_dice_cldice,area_ratio,3,0.9889,-0.0639,-0.0744,1.1004,1.0877
+bce_dice_cldice,density,3,1.0290,-0.0428,-0.0150,0.8069,0.8304
+bce_dice_cldice,mean_width_px,3,0.9198,0.0123,-0.0689,0.9348,0.8591

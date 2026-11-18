@@ -1,0 +1,7 @@
+encoder,scale,n,ok,unstable,miss,no_gt,iou_masonry,iou_deepcrack,false_alarm_rate
+resnet34,1,240,169,32,39,0,0.474,0.708,
+resnet34,2,240,212,22,6,0,0.511,0.708,
+resnet50,1,240,145,45,50,0,0.414,0.712,
+resnet50,2,240,205,24,11,0,0.45,0.712,
+mit_b2,1,240,219,10,11,0,0.577,0.73,
+mit_b2,2,240,238,1,1,0,0.587,0.73,

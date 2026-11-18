@@ -1,0 +1,5 @@
+arch,enc,loss,val_iou_random,test_iou_random,val_iou_grouped,test_iou_grouped,val_minus_test_random,val_minus_test_grouped
+Unet,mit_b2,bce_dice_cldice,0.7074,0.7267,0.6973,0.7212,-0.0193,-0.0239
+Unet,resnet34,bce_dice,0.7243,0.6975,0.7241,0.7042,0.0267,0.0199
+Unet,resnet34,bce_dice_cldice,0.7263,0.7055,0.7276,0.703,0.0207,0.0246
+Unet,resnet50,bce_dice_cldice,0.7232,0.7088,0.7303,0.7028,0.0144,0.0275

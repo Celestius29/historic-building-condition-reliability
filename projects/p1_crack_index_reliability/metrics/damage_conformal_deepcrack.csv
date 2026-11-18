@@ -1,0 +1,5 @@
+domain,method,n,cov,cov_low,cov_mid,cov_high,w_med,w_low,w_mid,w_high,cov_sd
+DeepCrack,direct_plain,229,0.903,0.999,0.961,0.759,0.418,0.418,0.418,0.418,0.072
+DeepCrack,direct_norm,229,0.911,0.866,0.939,0.924,0.253,0.134,0.253,0.583,0.047
+DeepCrack,direct_binned,229,0.93,0.931,0.943,0.914,0.356,0.17,0.388,0.643,0.048
+DeepCrack,propagated,229,0.999,1.0,1.0,0.998,0.58,0.396,0.57,0.89,0.003
