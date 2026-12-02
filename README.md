@@ -33,6 +33,7 @@ A crack model can score a good 0.70 on overlap and still give shaky numbers. We 
 - **The models can say when they are unsure.** When several models disagree about an image, its measurements are likely wrong (agreement between disagreement and error 0.35 to 0.49).
 - **Honest error bars need care.** On 240 brick-wall patches, a fixed-width 90% error bar covered only 0.74 of length density. A bar that widens when the models disagree covered 0.96. Fixing the bars with about 50 brick examples brings coverage back to about 0.92, but the bars then stretch by a factor of 1.8 to 3.4.
 - **We also found a leak.** A common way of splitting DeepCrack puts photos from the same source on both sides, so the first scores looked better than they were. We fixed the split before anything else.
+- **New experiments (December 2026):** a check that a second machine reproduces the results, a control that matches the pixel scale of DeepCrack to the brick patches, probability-based uncertainty scores, and the same DeepCrack images at four sizes. No retraining. See sections 10 to 13 of [Project 1](projects/p1_crack_index_reliability/README.md#new-experiments-december-2026).
 
 <p align="center">
   <img src="projects/p1_crack_index_reliability/figures/fig8_masonry_qualitative.png" width="60%" alt="Brick wall examples: image, hand-drawn crack, model prediction, error map">

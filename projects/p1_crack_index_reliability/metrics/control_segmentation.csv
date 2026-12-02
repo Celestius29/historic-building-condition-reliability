@@ -1,0 +1,4 @@
+encoder,n,ok,unstable,miss,iou_control,iou_full,iou_masonry,gt_width_control,gt_width_masonry
+resnet34,441,401,17,23,0.688,0.708,0.474,6.409,6.593
+resnet50,441,401,17,23,0.691,0.712,0.414,6.409,6.593
+mit_b2,441,430,2,9,0.705,0.73,0.577,6.409,6.593

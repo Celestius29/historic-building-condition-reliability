@@ -280,11 +280,143 @@ Sources: `metrics/damage_conformal_deepcrack.csv` and `metrics/damage_conformal_
 
 *Fig 9. (a) Combined score from true masks against ensemble masks, with illustrative 90% bars. (b) Coverage and width of four ways to build the bar. (c) How much the ranking changes under random weights.*
 
+## New experiments (December 2026)
+
+Four further experiments, run with `P1_revision_runs.ipynb`. **No model was retrained.** The notebook loads the nine clDice checkpoints from sections 1 to 9 (three encoders, three seeds) and only runs them on images. New tables start with `rev2_` or `control_`, and the per-image tables start with `ens_rev2_` or `ens_control224_`. No earlier table was changed.
+
+The run used a different machine from sections 1 to 9: an NVIDIA RTX 5070 Laptop GPU, Python 3.12, torch 2.11.0 (CUDA 12.8) and segmentation-models-pytorch 0.6.0. All versions are in `metrics/rev2_versions.json`.
+
+### 10. Does the new machine give the same answers?
+
+The DeepCrack test set and the masonry patches were run again at their original size and compared image by image with the tables behind sections 5 to 7. `same_status` is the share of images whose status (`ok`, `unstable`, `miss`) did not change. `max_dlog` is the largest change in any single image, `|log(new / old)|`. `share_changed` is the share of images whose value changed at all.
+
+| domain | encoder | n | same_status | ok old / new | IoU old / new | max_dlog density / width / area | share_changed density / width / area |
+|------|------|------|------|------|------|------|------|
+| deepcrack | resnet34 | 237 | 1.0 | 229 / 229 | 0.7085 / 0.7084 | 0.0102 / 0.0204 / 0.0011 | 0.149 / 0.524 / 0.651 |
+| deepcrack | resnet50 | 237 | 1.0 | 233 / 233 | 0.7116 / 0.7116 | 0.0061 / 0.0046 / 0.0018 | 0.086 / 0.305 / 0.348 |
+| deepcrack | mit_b2 | 237 | 1.0 | 237 / 237 | 0.7298 / 0.7298 | 0.0059 / 0.0047 / 0.0018 | 0.055 / 0.295 / 0.371 |
+| masonry | resnet34 | 240 | 1.0 | 169 / 169 | 0.4743 / 0.4743 | 0.0291 / 0.0261 / 0.0030 | 0.065 / 0.213 / 0.272 |
+| masonry | resnet50 | 240 | 1.0 | 145 / 145 | 0.4139 / 0.4140 | 0.0172 / 0.0132 / 0.0059 | 0.048 / 0.186 / 0.221 |
+| masonry | mit_b2 | 240 | 1.0 | 219 / 219 | 0.5772 / 0.5772 | 0.0321 / 0.0098 / 0.0021 | 0.050 / 0.087 / 0.151 |
+
+Source: `metrics/rev2_reproduction.csv`.
+
+> **What the numbers show:** every image kept its status, and IoU moved by at most 0.0001. Many images changed slightly in width and area (up to 65% of images), but the largest change in any single image was 0.032 on the log scale.
+
+### 11. Control: the material, or the patch size and scale?
+
+On masonry, material and image scale change at the same time (see Limits). To separate them, DeepCrack test images were shrunk by one factor, so that their median hand-drawn crack width matches the masonry set, and cut into 224 x 224 patches like the masonry patches. The median widths were 7.09 px on DeepCrack and 6.59 px on masonry, so the factor was 0.930. This gave 441 patches containing a crack, from 59 source photos. These **control patches** have the masonry geometry but the DeepCrack material.
+
+| encoder | n | ok | unstable | miss | IoU control | IoU full DeepCrack | IoU masonry | median crack width control (px) | median crack width masonry (px) |
+|------|------|------|------|------|------|------|------|------|------|
+| resnet34 | 441 | 401 | 17 | 23 | 0.688 | 0.708 | 0.474 | 6.409 | 6.593 |
+| resnet50 | 441 | 401 | 17 | 23 | 0.691 | 0.712 | 0.414 | 6.409 | 6.593 |
+| mit_b2 | 441 | 430 | 2 | 9 | 0.705 | 0.730 | 0.577 | 6.409 | 6.593 |
+
+Source: `metrics/control_segmentation.csv`.
+
+Coverage of the fixed-width (`plain`) 90% bars, target 0.90:
+
+- `full → control`: fitted on full DeepCrack images, tested on control patches cut from *other* source photos (300 splits by source photo).
+- `full → masonry`: the section 7 result, repeated for comparison.
+- `control → masonry`: fitted on all control patches, tested on masonry.
+
+| encoder | index | full → control | full → masonry | control → masonry |
+|------|------|------|------|------|
+| resnet34 | density | 0.894 | 0.740 | 0.751 |
+| resnet34 | mean_width_px | 0.921 | 0.941 | 0.905 |
+| resnet34 | area_ratio | 0.910 | 0.817 | 0.757 |
+| resnet50 | density | 0.908 | 0.738 | 0.738 |
+| resnet50 | mean_width_px | 0.918 | 0.931 | 0.834 |
+| resnet50 | area_ratio | 0.918 | 0.807 | 0.745 |
+| mit_b2 | density | 0.888 | 0.776 | 0.781 |
+| mit_b2 | mean_width_px | 0.877 | 0.895 | 0.909 |
+| mit_b2 | area_ratio | 0.898 | 0.813 | 0.817 |
+
+All four kinds of bar for ResNet34. `cov_sd` is the standard deviation over the 300 splits, `ci` is the 95% interval, and `w` is the median bar width in log units.
+
+| index | method | cov full → control | cov_sd | w | cov control → masonry | ci | w |
+|------|------|------|------|------|------|------|------|
+| density | plain | 0.894 | 0.054 | 0.897 | 0.751 | 0.685 to 0.816 | 0.880 |
+| density | norm | 0.918 | 0.035 | 0.708 | 0.953 | 0.912 to 0.984 | 2.162 |
+| density | norm_sel | 0.922 | 0.040 | 0.708 | 0.929 | 0.883 to 0.967 | 1.500 |
+| density | binned | 0.929 | 0.034 | 0.780 | 0.840 | 0.781 to 0.896 | 1.430 |
+| mean_width_px | plain | 0.921 | 0.058 | 1.250 | 0.905 | 0.857 to 0.948 | 1.018 |
+| mean_width_px | norm | 0.918 | 0.053 | 0.959 | 0.929 | 0.877 to 0.968 | 1.497 |
+| mean_width_px | norm_sel | 0.935 | 0.050 | 1.081 | 0.917 | 0.856 to 0.962 | 1.114 |
+| mean_width_px | binned | 0.943 | 0.040 | 1.367 | 0.923 | 0.865 to 0.965 | 1.352 |
+| area_ratio | plain | 0.910 | 0.058 | 1.417 | 0.757 | 0.679 to 0.827 | 1.071 |
+| area_ratio | norm | 0.928 | 0.036 | 0.920 | 0.923 | 0.864 to 0.967 | 1.983 |
+| area_ratio | norm_sel | 0.930 | 0.046 | 0.933 | 0.864 | 0.794 to 0.920 | 1.258 |
+| area_ratio | binned | 0.924 | 0.042 | 1.303 | 0.882 | 0.823 to 0.927 | 2.135 |
+
+Source: `metrics/control_conformal.csv` (all encoders, plus the error and disagreement ratios for each set).
+
+> **What the numbers show:** the fixed-width bar fitted on full DeepCrack images kept between 0.877 and 0.921 on the control patches, for all encoders and indices. Fitted on the control patches and tested on masonry, it covered 0.738 to 0.909. The notebook states how to read this: if `full → control` stays near 0.90 for the plain bar, patch size and scale are not the cause of the masonry loss.
+
+### 12. Do pixel-level uncertainty scores predict measurement error better than model disagreement?
+
+Section 5 used `u`, the disagreement between the six model versions on the measured value itself. The scores below come instead from the six probability maps, inside the crack region (the ensemble mask widened by 3 pixels): `ent_crack` is the mean entropy of the averaged map, `mi_crack` is the mutual information between the six maps, and `var_crack` is the mean pixel variance. `ent_img` is the mean entropy over the whole image.
+
+`rho` is the rank correlation between score and error, with a 95% bootstrap interval over source photos. `err_low40` is the median error of the 40% of images with the lowest score. `err_all` is the median error of all images: 0.111, 0.148 and 0.149 on DeepCrack and 0.179, 0.157 and 0.196 on masonry, for density, mean width and area ratio. ResNet34, usable images only.
+
+| domain | index | score | n | rho | 95% interval | err_low40 |
+|------|------|------|------|------|------|------|
+| deepcrack | density | u (disagreement) | 229 | 0.424 | 0.269 to 0.554 | 0.070 |
+| deepcrack | density | ent_img | 229 | 0.387 | 0.179 to 0.573 | 0.062 |
+| deepcrack | density | ent_crack | 229 | 0.410 | 0.225 to 0.574 | 0.082 |
+| deepcrack | density | mi_crack | 229 | 0.475 | 0.312 to 0.617 | 0.064 |
+| deepcrack | density | var_crack | 229 | 0.481 | 0.321 to 0.623 | 0.064 |
+| deepcrack | mean_width_px | u (disagreement) | 229 | 0.351 | 0.187 to 0.494 | 0.118 |
+| deepcrack | mean_width_px | ent_img | 229 | 0.287 | 0.116 to 0.439 | 0.120 |
+| deepcrack | mean_width_px | ent_crack | 229 | 0.368 | 0.183 to 0.523 | 0.121 |
+| deepcrack | mean_width_px | mi_crack | 229 | 0.415 | 0.251 to 0.550 | 0.101 |
+| deepcrack | mean_width_px | var_crack | 229 | 0.421 | 0.260 to 0.556 | 0.101 |
+| deepcrack | area_ratio | u (disagreement) | 229 | 0.490 | 0.318 to 0.621 | 0.101 |
+| deepcrack | area_ratio | ent_img | 229 | 0.388 | 0.222 to 0.543 | 0.109 |
+| deepcrack | area_ratio | ent_crack | 229 | 0.631 | 0.500 to 0.730 | 0.075 |
+| deepcrack | area_ratio | mi_crack | 229 | 0.599 | 0.455 to 0.710 | 0.074 |
+| deepcrack | area_ratio | var_crack | 229 | 0.605 | 0.462 to 0.716 | 0.073 |
+| masonry | density | u (disagreement) | 169 | 0.519 | 0.388 to 0.636 | 0.088 |
+| masonry | density | ent_img | 169 | 0.261 | 0.086 to 0.435 | 0.114 |
+| masonry | density | ent_crack | 169 | 0.526 | 0.400 to 0.617 | 0.081 |
+| masonry | density | mi_crack | 169 | 0.505 | 0.383 to 0.596 | 0.084 |
+| masonry | density | var_crack | 169 | 0.510 | 0.391 to 0.601 | 0.084 |
+| masonry | mean_width_px | u (disagreement) | 169 | 0.140 | -0.038 to 0.312 | 0.130 |
+| masonry | mean_width_px | ent_img | 169 | 0.030 | -0.179 to 0.228 | 0.147 |
+| masonry | mean_width_px | ent_crack | 169 | 0.202 | -0.036 to 0.396 | 0.098 |
+| masonry | mean_width_px | mi_crack | 169 | 0.160 | -0.073 to 0.362 | 0.113 |
+| masonry | mean_width_px | var_crack | 169 | 0.165 | -0.078 to 0.366 | 0.113 |
+| masonry | area_ratio | u (disagreement) | 169 | 0.391 | 0.213 to 0.538 | 0.119 |
+| masonry | area_ratio | ent_img | 169 | 0.051 | -0.161 to 0.246 | 0.180 |
+| masonry | area_ratio | ent_crack | 169 | 0.397 | 0.201 to 0.554 | 0.119 |
+| masonry | area_ratio | mi_crack | 169 | 0.350 | 0.172 to 0.500 | 0.119 |
+| masonry | area_ratio | var_crack | 169 | 0.356 | 0.178 to 0.501 | 0.119 |
+
+Source: `metrics/rev2_prob_uncertainty.csv` (ResNet50 and MiT-B2 are in the file).
+
+> **What the numbers show:** on DeepCrack area ratio, the crack-region scores reach rho 0.599 to 0.631, against 0.490 for `u`. On masonry mean width, every score has a 95% interval that includes zero.
+
+### 13. The same DeepCrack images at other sizes
+
+Each test image, and its hand-drawn mask, was resized to 0.5, 0.75 and 1.5 times its size and shown to the same models. The material does not change, so any change in the results comes from scale alone. Error bars were fitted on half the source photos at the original size (scale 1.00) and tested on the other half at the new size (300 splits). ResNet34:
+
+| scale | ok | unstable | miss | IoU | median crack width (px) | err density | err width | err area | cov plain density | cov plain width | cov plain area | cov norm density | cov norm width | cov norm area |
+|------|------|------|------|------|------|------|------|------|------|------|------|------|------|------|
+| 0.50 | 233 | 1 | 3 | 0.724 | 3.725 | 0.074 | 0.164 | 0.108 | 0.947 | 0.928 | 0.921 | 0.918 | 0.888 | 0.915 |
+| 0.75 | 230 | 4 | 3 | 0.727 | 5.475 | 0.078 | 0.152 | 0.119 | 0.934 | 0.933 | 0.931 | 0.881 | 0.908 | 0.932 |
+| 1.00 | 229 | 4 | 4 | 0.708 | 7.092 | 0.111 | 0.148 | 0.149 | 0.905 | 0.904 | 0.898 | 0.906 | 0.912 | 0.907 |
+| 1.50 | 233 | 1 | 3 | 0.721 | 10.937 | 0.107 | 0.138 | 0.130 | 0.893 | 0.912 | 0.902 | 0.929 | 0.921 | 0.950 |
+
+Source: `metrics/rev2_multires.csv` (ResNet50, MiT-B2, bar widths and rank correlations are in the file).
+
+> **What the numbers show:** across a threefold range of crack width (3.7 to 10.9 px), ResNet34 IoU stayed between 0.708 and 0.727, and the plain-bar coverage between 0.893 and 0.947. For MiT-B2 at scale 0.5, the mean-width error rose to 0.280, from 0.187 at scale 1.00.
+
 ## Limits you should know about
 
 - Everything is in pixels. Nothing is calibrated to millimetres, and the masonry patches have an unknown real-world scale.
 - The masonry set is small: 240 patches from 76 source ids (a guess from file names). Many patches got no usable prediction, and the coverage numbers there have wide confidence intervals.
-- Material and resolution change together between DeepCrack and masonry. The control that would separate them by matching the pixel scale has not been run.
+- Material and resolution change together between DeepCrack and masonry. A control that matches the pixel scale is in section 11, and a test of scale alone is in section 13.
 - Three seeds and 237 test images: differences of about 0.01 IoU are within noise.
 - Ground truth masks are used as given, from a single annotator, with no measure of annotator disagreement.
 - Models were trained on DeepCrack only.
@@ -296,6 +428,7 @@ Sources: `metrics/damage_conformal_deepcrack.csv` and `metrics/damage_conformal_
 2. Open `P1_crack_index_reliability.ipynb` on a Colab T4. The first code cell has `SMOKE = False`, which runs the full study: 12 training runs (4 configurations, 3 seeds, 40 epochs) plus all analyses. Set `SMOKE = True` for a ten-minute dry run with meaningless numbers. After a Colab runtime reset, the setup cell installs `segmentation-models-pytorch` with `--no-deps` so Colab's CUDA build of torch is not replaced.
 3. `python scripts/seed_means.py` rewrites the three `seed_means_*.csv` tables from the per-seed files.
 4. `pytest` from the repository root tests the index code.
+5. For sections 10 to 13, open `P1_revision_runs.ipynb`. It needs no training. It loads the nine `Unet_*_bce_dice_cldice_s*.pt` checkpoints from step 2 (kept out of git) and the `ens_deepcrack_test_*`, `ens_masonry_x1_*` and `shift_conformal.csv` tables from `metrics/`. On Colab it reads them from Drive. To run locally, set `LOCAL_BASE` and `LOCAL_DATA` in the first cell. The saved copy was run locally in about 25 minutes, so its outputs show local paths.
 
 The saved notebook outputs are the record of the run that produced `metrics/`. The other tables in `metrics/` are intermediate outputs of the notebook.
 
